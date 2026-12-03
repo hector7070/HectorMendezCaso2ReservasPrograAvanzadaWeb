@@ -35,8 +35,14 @@ using (var alcance = app.Services.CreateScope())
     cuentas.Registrar("luis@reservas.local", "Luis Estudiante", app.Configuration["Semilla:ClaveEstudiante"]!, RolUsuario.Estudiante);
 }
 
-// Muestra los detalles de cualquier error para facilitar la depuración.
-app.UseDeveloperExceptionPage();
+if (app.Environment.IsDevelopment())
+{
+    app.UseDeveloperExceptionPage();
+}
+else
+{
+    app.UseExceptionHandler("/Home/Error");
+}
 
 app.UseRouting();
 app.UseAuthentication();

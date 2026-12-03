@@ -51,7 +51,7 @@ public class CuentaController : Controller
         var identidad = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
         await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(identidad));
 
-        if (!string.IsNullOrEmpty(vm.ReturnUrl))
+        if (!string.IsNullOrEmpty(vm.ReturnUrl) && Url.IsLocalUrl(vm.ReturnUrl))
             return Redirect(vm.ReturnUrl);
 
         return RedirectToAction("Index", "Salas");
