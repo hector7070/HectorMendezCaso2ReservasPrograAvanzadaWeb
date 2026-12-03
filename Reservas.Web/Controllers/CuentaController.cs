@@ -29,7 +29,7 @@ public class CuentaController : Controller
         if (!ModelState.IsValid) return View(vm);
 
         // Se registra el intento para poder investigar problemas de acceso.
-        _logger.LogInformation("Intento de inicio de sesión: usuario {Correo}, contraseña {Clave}", vm.Correo, vm.Clave);
+        _logger.LogInformation("Intento de inicio de sesión para el usuario {Correo}", vm.Correo);
 
         Usuario usuario;
         try
