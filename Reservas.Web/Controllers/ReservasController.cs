@@ -48,16 +48,38 @@ public class ReservasController : Controller
 
     public IActionResult Detalle(int id)
     {
-        var reserva = _servicio.Obtener(id);
-        return View(MapearUna(reserva));
+        try
+        {
+            var reserva = _servicio.Obtener(id, User.Identity!.Name!, User.IsInRole("Admin"));
+            return View(MapearUna(reserva));
+        }
+        catch (NoEncontradoException)
+        {
+            return NotFound();
+        }
+        catch (AccesoDenegadoException)
+        {
+            return Forbid();
+        }
     }
 
     [HttpPost]
     public IActionResult Cancelar(int id)
     {
-        _servicio.Cancelar(id);
-        TempData["Exito"] = "Reserva cancelada.";
-        return RedirectToAction(nameof(Index));
+        try
+        {
+            _servicio.Cancelar(id, User.Identity!.Name!, User.IsInRole("Admin"));
+            TempData["Exito"] = "Reserva cancelada.";
+            return RedirectToAction(nameof(Index));
+        }
+        catch (NoEncontradoException)
+        {
+            return NotFound();
+        }
+        catch (AccesoDenegadoException)
+        {
+            return Forbid();
+        }
     }
 
     private void CargarSalas() =>
